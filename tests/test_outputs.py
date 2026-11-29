@@ -132,8 +132,11 @@ class GiteaForgejoTest(unittest.TestCase):
             for preset in PRESETS:
                 for mode in MODES:
                     css = (DIST / app / f"theme-lumen-{preset}-{mode}.css").read_text(encoding="utf-8")
-                    self.assertIn(f'@import url("./theme-{app}-{mode}.css");', css)
-                    self.assertTrue(strip_comments(css).lstrip().startswith("@import"), "import must come first")
+                    if app == "forgejo":
+                        self.assertIn(f'@import url("./theme-{app}-{mode}.css");', css)
+                        self.assertTrue(strip_comments(css).lstrip().startswith("@import"), "import must come first")
+                    else:
+                        self.assertNotIn("@import", css, "Gitea 28 serves built-in themes under hashed names")
                     self.assertIn(f"{app}-theme-meta-info {{", css)
                     self.assertIn(f'--theme-color-scheme: "{mode}";', css)
                     self.assertIn(f"color-scheme: {mode};", css)
