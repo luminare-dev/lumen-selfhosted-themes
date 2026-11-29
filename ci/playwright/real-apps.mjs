@@ -73,6 +73,17 @@ async function forge(app, base, root, out) {
             console.log(`${app}: ${theme} ok`);
         }
     }
+    // The -auto theme imports the dark or light file by the browser's colour scheme.
+    await api('PATCH', '/user/settings', { theme: 'lumen-luminare-auto' });
+    for (const mode of MODES) {
+        await page.emulateMedia({ colorScheme: mode });
+        await page.goto(`${base}/${USER}/lumen-demo`);
+        await page.waitForLoadState('networkidle');
+        const css = readFileSync(join(root, 'dist', app, `theme-lumen-luminare-${mode}.css`), 'utf8');
+        await expectProp(page, 'color-body', prop(css, 'color-body'));
+        console.log(`${app}: lumen-luminare-auto (${mode}) ok`);
+    }
+    await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto(`${base}/user/settings/appearance`);
     await page.screenshot({ path: join(out, `${app}-settings-appearance.png`), fullPage: true });
     await browser.close();
