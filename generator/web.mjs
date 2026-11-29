@@ -48,7 +48,7 @@ export function buildWeb(c, mode) {
     const sunken = c.surfaceSunken;
     const surfaces = [page, panel, raised, sunken];
     const onAll = (hex, min = TEXT_MIN) => fit(hex, surfaces, min, dir, c.text);
-    const onPanel = (hex, min = UI_MIN) => fit(hex, [panel, raised], min, dir, c.text);
+    const onPanel = (hex, min = UI_MIN) => fit(hex, [panel, raised, page], min, dir, c.text);
 
     const text = onAll(c.text);
     const textMuted = onAll(c.textMuted);
@@ -58,7 +58,7 @@ export function buildWeb(c, mode) {
 
     const accent = onPanel(c.accent);
     const accentText = onAll(c.accentText);
-    const onAccent = readableOn(accent, [c.accentContrast, dark ? c.canvas : '#FFFFFF', dark ? '#000000' : '#FFFFFF']);
+    const onAccent = readableOn(accent, [c.accentContrast, dark ? c.canvas : '#FFFFFF', c.text, '#000000', '#FFFFFF']);
     // Hover and active states move the accent away from the text on it, so they gain contrast.
     const away = hexToOklch(onAccent).l > hexToOklch(accent).l ? -1 : 1;
     const shade = (hex, by) => {
