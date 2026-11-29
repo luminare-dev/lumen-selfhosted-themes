@@ -53,8 +53,11 @@ async function forge(app, base, root, out) {
     await page.goto(`${base}/user/login`);
     await page.fill('#user_name', USER);
     await page.fill('#password', PASS);
-    await page.locator('form button.ui.primary, form button[type=submit]').first().click();
+    await page.press('#password', 'Enter');
+    await page.waitForURL((u) => !u.pathname.startsWith('/user/login'));
     await page.waitForLoadState('networkidle');
+    const sheets = await page.evaluate(() => [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')));
+    console.log(`${app}: stylesheets on the page: ${sheets.join(' ')}`);
     for (const preset of PRESETS) {
         for (const mode of MODES) {
             const theme = `lumen-${preset}-${mode}`;
@@ -122,6 +125,9 @@ async function kuma(base, root, out) {
         const css = readFileSync(join(root, 'dist/uptime-kuma/status-page', `lumen-${preset}.css`), 'utf8');
         for (const mode of MODES) {
             await page.goto(`${base}/status/lumen?edit`);
+            await page.waitForLoadState('networkidle');
+            await page.getByTestId('theme-select').waitFor();
+            await page.waitForTimeout(1500);
             await page.getByTestId('theme-select').selectOption(mode);
             await page.getByTestId('custom-css-input').getByTestId('textarea').fill(css);
             await page.getByTestId('save-button').click();
@@ -129,6 +135,7 @@ async function kuma(base, root, out) {
             await page.goto(`${base}/status/lumen`);
             await page.waitForLoadState('networkidle');
             await page.waitForTimeout(1500);
+            console.log(`body class: ${await page.evaluate(() => document.body.className)}`);
             await expectProp(page, 'bs-body-bg', prop(css, 'bs-body-bg', `:root:has(> body.${mode})`));
             await page.screenshot({ path: join(out, `uptimekuma-lumen-${preset}-${mode}-status.png`) });
             console.log(`uptime kuma status page: ${preset}-${mode} ok`);
