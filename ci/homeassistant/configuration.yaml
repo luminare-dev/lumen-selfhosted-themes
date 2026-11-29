@@ -1,0 +1,8 @@
+# Minimal Home Assistant configuration for CI: loads themes/lumen.yaml the way the README
+# tells users to (frontend themes from a folder), so check_config validates every theme.
+homeassistant:
+  name: Lumen CI
+  unit_system: metric
+  time_zone: UTC
+frontend:
+  themes: !include_dir_merge_named themes

@@ -1,0 +1,262 @@
+# Generate and check every theme, validate each format against what its app accepts, run the
+# real apps where that is cheap (Gitea, Forgejo, Uptime Kuma in containers; Home Assistant's
+# own theme validation in its container) and render the HTML mock-ups of all five apps.
+# Artifacts: "previews" (mock-ups), "screenshots-<app>" (real apps). Nothing is published.
+name: themes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: themes-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITEA_TAG: "v28.4.0"
+  FORGEJO_TAG: "v17.0.2"
+  GITEA_IMAGE: "gitea/gitea@sha256:aa90e8f00b755b0d665214ab9c14447ea44d3190dbe6b6d0cb46cd9c4f55d309"  # 28.4.0
+  # codeberg.org/forgejo/forgejo 17.0.2
+  FORGEJO_IMAGE: "codeberg.org/forgejo/forgejo@sha256:879f4f10a98e3e167b32cde5f7ae3af0163d50bfacf567559a27a0e95a95670c"
+  KUMA_IMAGE: "louislam/uptime-kuma@sha256:8e4b6bef96417ec98a35dc103c99cc64fc229a01e584e56d95d9004d2003c02a"  # 2.5.12
+  # homeassistant/home-assistant 2026.11.3
+  HA_IMAGE: "homeassistant/home-assistant@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847"
+  STYLELINT: "18.1.0"
+
+jobs:
+  generate:
+    name: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Shared token code matches shared.lock (offline and at the source commit)
+        run: python3 scripts/check_shared.py fetch
+
+      - name: Committed themes match the generator
+        run: node scripts/build.mjs --check
+
+      - name: Contrast report (fails on any pair below its minimum)
+        run: node scripts/build.mjs --report
+
+      - name: Generator tests (node --test)
+        run: node --test "tests/js/*.test.mjs"
+
+      - name: Format tests (with PyYAML, hash-pinned)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --require-hashes --only-binary=:all: -r requirements-dev.txt
+          "$RUNNER_TEMP/venv/bin/python" -m unittest tests.test_outputs -v
+
+      - name: Stylesheets parse and use known properties (stylelint ${{ env.STYLELINT }})
+        run: npx --yes "stylelint@${STYLELINT}" --config ci/stylelint.json "dist/**/*.css"
+
+      - name: Gitea and Forgejo variables match their source at the pinned versions
+        run: |
+          set -euo pipefail
+          git clone --quiet --depth 1 --branch "$GITEA_TAG" --filter=blob:none --sparse \
+            https://github.com/go-gitea/gitea.git "$RUNNER_TEMP/gitea"
+          git -C "$RUNNER_TEMP/gitea" sparse-checkout set web_src/css/themes
+          python3 scripts/upstream_vars.py check --app gitea --src "$RUNNER_TEMP/gitea"
+          git clone --quiet --depth 1 --branch "$FORGEJO_TAG" --filter=blob:none --sparse \
+            https://codeberg.org/forgejo/forgejo.git "$RUNNER_TEMP/forgejo"
+          git -C "$RUNNER_TEMP/forgejo" sparse-checkout set web_src/css/themes
+          python3 scripts/upstream_vars.py check --app forgejo --src "$RUNNER_TEMP/forgejo"
+
+  homeassistant:
+    name: homeassistant
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate the themes with Home Assistant's own schema and check_config
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ha/themes"
+          cp ci/homeassistant/configuration.yaml "$RUNNER_TEMP/ha/"
+          cp themes/lumen.yaml "$RUNNER_TEMP/ha/themes/"
+          docker pull --quiet "$HA_IMAGE"
+          docker run --rm -v "$PWD/themes:/themes:ro" --entrypoint python3 "$HA_IMAGE" -c '
+          import yaml
+          from homeassistant.components.frontend.helpers import validate_themes
+          themes = yaml.safe_load(open("/themes/lumen.yaml"))
+          valid = validate_themes(themes)
+          assert list(valid) == list(themes), f"invalid: {set(themes) - set(valid)}"
+          for name, t in valid.items():
+              assert set(t["modes"]) == {"light", "dark"}, name
+              print(name, len(t["modes"]["light"]), "light and", len(t["modes"]["dark"]), "dark variables")
+          '
+          docker run --rm -v "$RUNNER_TEMP/ha:/config" --entrypoint python3 "$HA_IMAGE" \
+            -m homeassistant --script check_config --config /config --info frontend
+
+  forge:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [gitea, forgejo]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Start ${{ matrix.app }} with the Lumen themes
+        env:
+          APP: ${{ matrix.app }}
+        run: |
+          set -euo pipefail
+          data="$RUNNER_TEMP/data"
+          mkdir -p "$data/gitea/public/assets/css"
+          cp dist/"$APP"/theme-lumen-*.css "$data/gitea/public/assets/css/"
+          themes="$APP-auto,$APP-light,$APP-dark$(cd "dist/$APP" && for f in theme-lumen-*.css; do
+            t="${f#theme-}"; printf ',%s' "${t%.css}"; done)"
+          echo "THEMES=$themes"
+          case "$APP" in
+            gitea) image="$GITEA_IMAGE"; prefix=GITEA; bin=gitea ;;
+            *) image="$FORGEJO_IMAGE"; prefix=FORGEJO; bin=forgejo ;;
+          esac
+          docker run -d --name app -p 3000:3000 -v "$data:/data" \
+            -e "${prefix}__security__INSTALL_LOCK=true" \
+            -e "${prefix}__database__DB_TYPE=sqlite3" \
+            -e "${prefix}__server__ROOT_URL=http://localhost:3000/" \
+            -e "${prefix}__ui__THEMES=$themes" \
+            -e "${prefix}__ui__DEFAULT_THEME=lumen-luminare-dark" \
+            "$image"
+          for _ in $(seq 1 60); do curl -fsS http://localhost:3000/api/healthz >/dev/null 2>&1 && break; sleep 2; done
+          curl -fsS http://localhost:3000/api/healthz
+          docker exec -u git app "$bin" admin user create --admin --username lumen \
+            --password 'lumen-ci-only-Pa55' --email lumen@example.org --must-change-password=false
+
+      - name: Screenshots with every theme (Playwright)
+        env:
+          APP: ${{ matrix.app }}
+        run: |
+          cd ci/playwright
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium >/dev/null
+          node real-apps.mjs forge "$APP" http://localhost:3000 "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/screenshots"
+
+      - name: Container log
+        if: ${{ always() }}
+        run: docker logs app 2>&1 | tail -80
+
+      - name: Keep the screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ matrix.app }}
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 30
+
+  uptime-kuma:
+    name: uptime-kuma
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Start Uptime Kuma
+        run: |
+          set -euo pipefail
+          docker run -d --name app -p 3001:3001 "$KUMA_IMAGE"
+          for _ in $(seq 1 90); do curl -fsS http://localhost:3001/ >/dev/null 2>&1 && break; sleep 2; done
+          curl -fsS -o /dev/null http://localhost:3001/
+
+      - name: Status page and dashboard screenshots with every preset (Playwright)
+        run: |
+          cd ci/playwright
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium >/dev/null
+          node real-apps.mjs kuma http://localhost:3001 "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/screenshots"
+
+      - name: Container log
+        if: ${{ always() }}
+        run: docker logs app 2>&1 | tail -80
+
+      - name: Keep the screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-uptime-kuma
+          path: screenshots/
+          if-no-files-found: warn
+          retention-days: 30
+
+  previews:
+    name: previews
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: HTML mock-ups
+        run: node scripts/preview.mjs out/previews
+
+      - name: Render with Chromium (Playwright)
+        run: |
+          cd ci/playwright
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium >/dev/null
+          node screenshots.mjs "$GITHUB_WORKSPACE/out/previews" "$GITHUB_WORKSPACE/screenshots"
+
+      - name: Keep the previews
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: previews
+          path: |
+            screenshots/
+            out/previews/
+          if-no-files-found: error
+          retention-days: 30

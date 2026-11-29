@@ -11,10 +11,8 @@ const pages = JSON.parse(readFileSync(join(src, 'pages.json'), 'utf8'));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 720 }, deviceScaleFactor: 1 });
 for (const name of pages) {
-    const terminal = name === 'terminals.html';
-    await page.setViewportSize(terminal ? { width: 1400, height: 900 } : { width: 1200, height: 720 });
     await page.goto(pathToFileURL(join(src, name)).href);
-    await page.screenshot({ path: join(out, name.replace(/\.html$/, '.png')), fullPage: terminal });
+    await page.screenshot({ path: join(out, name.replace(/\.html$/, '.png')) });
     console.log(name);
 }
 await browser.close();
