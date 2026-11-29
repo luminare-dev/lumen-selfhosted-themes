@@ -1,0 +1,8 @@
+/* Lumen Luminare Auto for Gitea: follows the browser's light or dark setting. */
+@import url("./theme-lumen-luminare-light.css") (prefers-color-scheme: light);
+@import url("./theme-lumen-luminare-dark.css") (prefers-color-scheme: dark);
+
+gitea-theme-meta-info {
+  --theme-display-name: "Lumen Luminare Auto";
+  --theme-color-scheme: "auto";
+}

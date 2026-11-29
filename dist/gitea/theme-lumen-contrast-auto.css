@@ -1,0 +1,8 @@
+/* Lumen High Contrast Auto for Gitea: follows the browser's light or dark setting. */
+@import url("./theme-lumen-contrast-light.css") (prefers-color-scheme: light);
+@import url("./theme-lumen-contrast-dark.css") (prefers-color-scheme: dark);
+
+gitea-theme-meta-info {
+  --theme-display-name: "Lumen High Contrast Auto";
+  --theme-color-scheme: "auto";
+}

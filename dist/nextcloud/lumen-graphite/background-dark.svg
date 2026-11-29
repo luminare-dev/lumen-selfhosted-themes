@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <title>Lumen Graphite Dark background</title>
+  <defs>
+    <radialGradient id="a" cx="18%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#6EA8FE" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#6EA8FE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="88%" cy="92%" r="65%">
+      <stop offset="0" stop-color="#4C8DF6" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#4C8DF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="#0B0C0F"/>
+  <rect width="3840" height="2160" fill="url(#a)"/>
+  <rect width="3840" height="2160" fill="url(#b)"/>
+</svg>

@@ -1,0 +1,1056 @@
+{
+  "name": "Lumen High Contrast Light",
+  "mode": "light",
+  "surfaces": {
+    "page": "#FFFFFF",
+    "panel": "#FFFFFF",
+    "raised": "#F2F2F2",
+    "sunken": "#FFFFFF"
+  },
+  "text": {
+    "text": "#000000",
+    "muted": "#262626",
+    "soft": "#151515",
+    "faint": "#515151",
+    "subtle": "#787878"
+  },
+  "accent": {
+    "accent": "#0033A0",
+    "text": "#0033A0",
+    "on": "#FFFFFF",
+    "hover": "#002884",
+    "active": "#00206E",
+    "soft": "#E0E7F4"
+  },
+  "border": {
+    "border": "#4A4A4A",
+    "strong": "#3B3B3B",
+    "soft": "#9B9B9B"
+  },
+  "status": {
+    "success": {
+      "base": "#00662A",
+      "text": "#00662A",
+      "bg": "#E6F0EA",
+      "bgHover": "#D9E8DF",
+      "bgActive": "#CCE0D4",
+      "border": "#9EC5AE",
+      "solid": "#00662A",
+      "onSolid": "#FFFFFF"
+    },
+    "warning": {
+      "base": "#7A3E00",
+      "text": "#7A3E00",
+      "bg": "#F2ECE6",
+      "bgHover": "#EBE2D9",
+      "bgActive": "#E4D8CC",
+      "border": "#CCB69E",
+      "solid": "#7A3E00",
+      "onSolid": "#FFFFFF"
+    },
+    "danger": {
+      "base": "#A30010",
+      "text": "#A30010",
+      "bg": "#F6E6E7",
+      "bgHover": "#F1D9DB",
+      "bgActive": "#EDCCCF",
+      "border": "#DC9EA4",
+      "solid": "#A30010",
+      "onSolid": "#FFFFFF"
+    },
+    "info": {
+      "base": "#0033A0",
+      "text": "#0033A0",
+      "bg": "#E6EBF6",
+      "bgHover": "#D9E0F1",
+      "bgActive": "#CCD6EC",
+      "border": "#9EB1DB",
+      "solid": "#0033A0",
+      "onSolid": "#FFFFFF"
+    }
+  },
+  "named": {
+    "red": "#B63132",
+    "orange": "#A54B00",
+    "yellow": "#856300",
+    "olive": "#677000",
+    "green": "#008020",
+    "teal": "#007A6B",
+    "blue": "#0267C7",
+    "violet": "#6B50C2",
+    "purple": "#8C42AA",
+    "pink": "#AB3276",
+    "brown": "#6F3600",
+    "grey": "#5C5C5C",
+    "black": "#000000",
+    "white": "#FFFFFF"
+  },
+  "series": [
+    "#467BE4",
+    "#953490",
+    "#D15229",
+    "#6D6600",
+    "#009679",
+    "#006A9D",
+    "#9C5FCD",
+    "#AF2843",
+    "#A47800",
+    "#007835",
+    "#008FAA",
+    "#5D4DBE",
+    "#C84C8A",
+    "#925000",
+    "#669000",
+    "#007272"
+  ],
+  "contrast": [
+    {
+      "target": "palette",
+      "label": "text on page",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "muted text on page",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "faint text on page",
+      "ratio": 7.94,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "placeholder text on page",
+      "ratio": 4.42,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "accent text on page",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on panel",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "muted text on panel",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "faint text on panel",
+      "ratio": 7.94,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "placeholder text on panel",
+      "ratio": 4.42,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "accent text on panel",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on raised",
+      "ratio": 18.76,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "muted text on raised",
+      "ratio": 13.52,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "faint text on raised",
+      "ratio": 7.09,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "placeholder text on raised",
+      "ratio": 3.94,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "accent text on raised",
+      "ratio": 9.47,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on sunken",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "muted text on sunken",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "faint text on sunken",
+      "ratio": 7.94,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "placeholder text on sunken",
+      "ratio": 4.42,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "accent text on sunken",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "accent on panels",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "text on filled accent",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on accent hover",
+      "ratio": 12.83,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on accent active",
+      "ratio": 14.67,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on soft accent",
+      "ratio": 16.91,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "success text on panels",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "success text on its soft background",
+      "ratio": 6.14,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on success filled",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "warning text on panels",
+      "ratio": 8.34,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "warning text on its soft background",
+      "ratio": 7.12,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on warning filled",
+      "ratio": 8.34,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "danger text on panels",
+      "ratio": 8.19,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "danger text on its soft background",
+      "ratio": 6.78,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on danger filled",
+      "ratio": 8.19,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "info text on panels",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "info text on its soft background",
+      "ratio": 8.87,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "text on info filled",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "palette",
+      "label": "label red on panels",
+      "ratio": 6.04,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label orange on panels",
+      "ratio": 5.82,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label yellow on panels",
+      "ratio": 5.55,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label olive on panels",
+      "ratio": 5.39,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label green on panels",
+      "ratio": 5.11,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label teal on panels",
+      "ratio": 5.26,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label blue on panels",
+      "ratio": 5.57,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label violet on panels",
+      "ratio": 5.91,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label purple on panels",
+      "ratio": 6.04,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label pink on panels",
+      "ratio": 6.09,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label brown on panels",
+      "ratio": 9.53,
+      "min": 3
+    },
+    {
+      "target": "palette",
+      "label": "label grey on panels",
+      "ratio": 6.69,
+      "min": 3
+    },
+    {
+      "target": "homeassistant",
+      "label": "primary text on primary-background-color",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "secondary text on primary-background-color",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "primary text on card-background-color",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "secondary text on card-background-color",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "primary text on secondary-background-color",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "secondary text on secondary-background-color",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "primary text on sidebar-background-color",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "secondary text on sidebar-background-color",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "disabled text on cards",
+      "ratio": 4.42,
+      "min": 3
+    },
+    {
+      "target": "homeassistant",
+      "label": "text on primary",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "text on accent",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "primary on cards (icons, switches)",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "homeassistant",
+      "label": "state icons on cards",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "selected sidebar item",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "header text",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "loud primary fill",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "loud primary fill (hover)",
+      "ratio": 12.83,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "quiet primary fill",
+      "ratio": 8.53,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "normal primary fill",
+      "ratio": 13.84,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "link text",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "loud danger fill",
+      "ratio": 8.19,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "quiet danger fill",
+      "ratio": 6.78,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "loud success fill",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "quiet success fill",
+      "ratio": 6.14,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "loud warning fill",
+      "ratio": 8.34,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "quiet warning fill",
+      "ratio": 7.12,
+      "min": 4.5
+    },
+    {
+      "target": "homeassistant",
+      "label": "error-color on cards",
+      "ratio": 8.19,
+      "min": 3
+    },
+    {
+      "target": "homeassistant",
+      "label": "warning-color on cards",
+      "ratio": 8.34,
+      "min": 3
+    },
+    {
+      "target": "homeassistant",
+      "label": "success-color on cards",
+      "ratio": 7.16,
+      "min": 3
+    },
+    {
+      "target": "homeassistant",
+      "label": "info-color on cards",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "forge",
+      "label": "text on page",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "text on boxes",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "text on box headers",
+      "ratio": 18.76,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "light text on boxes",
+      "ratio": 7.94,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "light text on box headers",
+      "ratio": 7.09,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "placeholder on inputs",
+      "ratio": 4.42,
+      "min": 3
+    },
+    {
+      "target": "forge",
+      "label": "primary button text",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "primary button hover text",
+      "ratio": 12.83,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "primary on boxes (links)",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "forge",
+      "label": "nav text",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "tooltip",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "console text",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "error message",
+      "ratio": 6.78,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "success message",
+      "ratio": 6.14,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "warning message",
+      "ratio": 7.12,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "info message",
+      "ratio": 8.87,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "text on added lines",
+      "ratio": 17.1,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "text on removed lines",
+      "ratio": 16.61,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax keyword on code",
+      "ratio": 9.39,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax string on code",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax number on code",
+      "ratio": 8.34,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax type on code",
+      "ratio": 8.21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax name on code",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax variable on code",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax operator on code",
+      "ratio": 14.54,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax punctuation on code",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "forge",
+      "label": "syntax comment on code",
+      "ratio": 6.01,
+      "min": 3
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on palette-background-default",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "secondary text on palette-background-default",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on palette-background-paper",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "secondary text on palette-background-paper",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on palette-AppBar-defaultBg",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "secondary text on palette-AppBar-defaultBg",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on primary buttons",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on primary buttons (hover)",
+      "ratio": 12.83,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on delete buttons",
+      "ratio": 8.19,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on raised buttons",
+      "ratio": 18.76,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "text on inputs",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "toast text",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "info alert text",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "jellyfin",
+      "label": "primary on paper (icons, progress)",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "jellyfin",
+      "label": "selected drawer item",
+      "ratio": 8.53,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "main text on color-main-background",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "maxcontrast text on color-main-background",
+      "ratio": 7.94,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "main text on color-background-hover",
+      "ratio": 18.76,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "maxcontrast text on color-background-hover",
+      "ratio": 7.09,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "main text on color-background-dark",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "maxcontrast text on color-background-dark",
+      "ratio": 7.94,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "main text on color-background-darker",
+      "ratio": 18.43,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "maxcontrast text on color-background-darker",
+      "ratio": 6.97,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "error text",
+      "ratio": 8.19,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "error element",
+      "ratio": 8.19,
+      "min": 3
+    },
+    {
+      "target": "nextcloud",
+      "label": "warning text",
+      "ratio": 8.34,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "warning element",
+      "ratio": 8.34,
+      "min": 3
+    },
+    {
+      "target": "nextcloud",
+      "label": "success text",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "success element",
+      "ratio": 7.16,
+      "min": 3
+    },
+    {
+      "target": "nextcloud",
+      "label": "info text",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "nextcloud",
+      "label": "info element",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "nextcloud",
+      "label": "primary colour on the page (Theming app)",
+      "ratio": 10.6,
+      "min": 3
+    },
+    {
+      "target": "nextcloud",
+      "label": "text on the navigation",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "text on bs-body-bg",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "secondary text on bs-body-bg",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "text on lumen-panel",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "secondary text on lumen-panel",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "text on lumen-raised",
+      "ratio": 18.76,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "secondary text on lumen-raised",
+      "ratio": 13.52,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "text on lumen-sunken",
+      "ratio": 21,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "secondary text on lumen-sunken",
+      "ratio": 15.13,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "links on panels",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "up badge",
+      "ratio": 7.16,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "down badge",
+      "ratio": 8.19,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "pending badge",
+      "ratio": 8.34,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "maintenance badge",
+      "ratio": 5.57,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "primary button",
+      "ratio": 10.6,
+      "min": 4.5
+    },
+    {
+      "target": "uptimekuma",
+      "label": "up beat on the page",
+      "ratio": 7.16,
+      "min": 3
+    },
+    {
+      "target": "uptimekuma",
+      "label": "down beat on the page",
+      "ratio": 8.19,
+      "min": 3
+    },
+    {
+      "target": "uptimekuma",
+      "label": "pending beat on the page",
+      "ratio": 8.34,
+      "min": 3
+    },
+    {
+      "target": "uptimekuma",
+      "label": "maintenance beat on the page",
+      "ratio": 5.57,
+      "min": 3
+    },
+    {
+      "target": "uptimekuma",
+      "label": "text on the active monitor",
+      "ratio": 16.91,
+      "min": 4.5
+    }
+  ]
+}

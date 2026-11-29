@@ -1,0 +1,8 @@
+/* Lumen Aurora Auto for Forgejo: follows the browser's light or dark setting. */
+@import url("./theme-lumen-aurora-light.css") (prefers-color-scheme: light);
+@import url("./theme-lumen-aurora-dark.css") (prefers-color-scheme: dark);
+
+forgejo-theme-meta-info {
+  --theme-display-name: "Lumen Aurora Auto";
+  --theme-color-scheme: "auto";
+}
