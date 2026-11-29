@@ -49,7 +49,7 @@ async function forge(app, base, root, out) {
     console.log(`${app}: built-in theme-${app}-dark.css for the @import: HTTP ${imported.status}`);
 
     const browser = await chromium.launch();
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: 'en-US', timezoneId: 'UTC' });
     await page.goto(`${base}/user/login`);
     await page.fill('#user_name', USER);
     await page.fill('#password', PASS);
@@ -91,7 +91,7 @@ async function forge(app, base, root, out) {
 
 async function kuma(base, root, out) {
     const browser = await chromium.launch();
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, locale: 'en-US', timezoneId: 'UTC' });
     page.setDefaultTimeout(30000);
     await page.goto(base);
     await page.waitForLoadState('networkidle');
