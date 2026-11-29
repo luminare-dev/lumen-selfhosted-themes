@@ -90,9 +90,12 @@ the device). To make it the default for everyone, call `frontend.set_theme` with
    Docker users can set `GITEA__ui__THEMES` / `FORGEJO__ui__THEMES` instead of editing `app.ini`.
 3. Users choose the theme under **Settings** → **Appearance**.
 
-Each file imports the app's own theme of the same mode first, so a variable added in a later
-version still has a value; CI checks the variable list against the app source at the pinned
-version. The code editor (Monaco) keeps the app's own light or dark colours.
+Each file sets every variable of the app's built-in themes; CI checks the list against the app
+source at the pinned version and runs both apps with every theme. The Forgejo files also import
+Forgejo's own theme of the same mode first, so a variable added in a later version still has a
+value (Gitea 28 serves its built-in themes under hashed names, so its files are self-contained;
+update to a newer release of these themes after a Gitea upgrade). The code editor (Monaco) keeps
+the app's own light or dark colours.
 
 ### Jellyfin
 
