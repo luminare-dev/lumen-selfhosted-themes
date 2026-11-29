@@ -27,7 +27,7 @@ presets, each in dark and light:
 | Aurora | deep violet, mint | soft violet |
 | High Contrast | black, yellow accents | white, deep blue |
 
-<!-- previews:hero -->
+![Gitea 28.4 with Lumen Luminare Dark (real app, CI screenshot)](docs/previews/gitea-luminare-dark-code.png)
 
 Body text, links and button labels have at least **4.5:1** contrast (WCAG AA) on every surface
 they sit on; placeholders, icons, accents and status colours at least **3:1**. The rules are
@@ -153,7 +153,17 @@ your Uptime Kuma address. It follows the dashboard's own light/dark setting.
 
 ## Previews
 
-<!-- previews:gallery -->
+| | |
+|---|---|
+| ![Forgejo 17 with Lumen Graphite Light](docs/previews/forgejo-graphite-light-repo.png) | ![Uptime Kuma 2.5 status page with Lumen Luminare Dark](docs/previews/uptimekuma-luminare-dark-status.png) |
+| ![Home Assistant mock-up, Lumen Luminare Dark](docs/previews/homeassistant-luminare-dark.png) | ![Jellyfin mock-up, Lumen Aurora Dark](docs/previews/jellyfin-aurora-dark.png) |
+| ![Nextcloud mock-up, Lumen Graphite Light](docs/previews/nextcloud-graphite-light.png) | ![Uptime Kuma 2.5 status page with Lumen High Contrast Light](docs/previews/uptimekuma-contrast-light-status.png) |
+
+Gitea, Forgejo and Uptime Kuma are screenshots of the real apps, run in containers by CI with
+the generated files (`ci/playwright/real-apps.mjs`). Home Assistant, Jellyfin and Nextcloud are
+HTML mock-ups styled only by the generated files (`scripts/preview.mjs`): they show the colours,
+not the apps' exact layout. Every run keeps all screenshots and mock-ups of all eight variants as
+workflow artifacts.
 
 ## Build and test
 
