@@ -25,6 +25,7 @@
     --bs-info: #0033A0 !important;
     --maintenance: #0267C7 !important;
     --beat-empty-color: #4A4A4A !important;
+    --lumen-beat-empty: #4A4A4A !important;
     --lumen-panel: #FFFFFF !important;
     --lumen-raised: #F2F2F2 !important;
     --lumen-sunken: #FFFFFF !important;
@@ -68,6 +69,7 @@
     --bs-info: #9CD3FF !important;
     --maintenance: #6DADFF !important;
     --beat-empty-color: #8A8A8A !important;
+    --lumen-beat-empty: #8A8A8A !important;
     --lumen-panel: #0A0A0A !important;
     --lumen-raised: #161616 !important;
     --lumen-sunken: #000000 !important;
@@ -107,4 +109,5 @@ body .incident.bg-danger { background-color: var(--lumen-down) !important; color
 body .incident.bg-warning { background-color: var(--lumen-pending) !important; color: var(--lumen-on-pending) !important; }
 body .dropdown-menu, body .modal-content { background-color: var(--lumen-raised) !important; color: var(--bs-body-color) !important; border-color: var(--bs-border-color) !important; }
 body .dropdown-item { color: var(--bs-body-color) !important; }
+body .hp-bar-big, body .hp-bar-big .wrap, body .heartbeat-canvas { --beat-empty-color: var(--lumen-beat-empty) !important; }
 body .dropdown-item:hover { background-color: var(--lumen-hover) !important; }

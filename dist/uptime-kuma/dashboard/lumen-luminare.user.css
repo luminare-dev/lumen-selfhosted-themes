@@ -31,6 +31,7 @@
     --bs-info: #1F47C4 !important;
     --maintenance: #0267C7 !important;
     --beat-empty-color: #D6DDEA !important;
+    --lumen-beat-empty: #D6DDEA !important;
     --lumen-panel: #FFFFFF !important;
     --lumen-raised: #F5F8FC !important;
     --lumen-sunken: #E8EDF5 !important;
@@ -74,6 +75,7 @@
     --bs-info: #7CC4FF !important;
     --maintenance: #74AEF6 !important;
     --beat-empty-color: #24345A !important;
+    --lumen-beat-empty: #24345A !important;
     --lumen-panel: #0F1A30 !important;
     --lumen-raised: #17243F !important;
     --lumen-sunken: #0A1224 !important;
@@ -113,6 +115,7 @@ body .incident.bg-danger { background-color: var(--lumen-down) !important; color
 body .incident.bg-warning { background-color: var(--lumen-pending) !important; color: var(--lumen-on-pending) !important; }
 body .dropdown-menu, body .modal-content { background-color: var(--lumen-raised) !important; color: var(--bs-body-color) !important; border-color: var(--bs-border-color) !important; }
 body .dropdown-item { color: var(--bs-body-color) !important; }
+body .hp-bar-big, body .hp-bar-big .wrap, body .heartbeat-canvas { --beat-empty-color: var(--lumen-beat-empty) !important; }
 body .dropdown-item:hover { background-color: var(--lumen-hover) !important; }
 
 /* dashboard */

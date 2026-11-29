@@ -35,6 +35,7 @@ export function kumaVars(w) {
         'bs-info': w.status.info.solid,
         maintenance: w.named.blue,
         'beat-empty-color': w.border,
+        'lumen-beat-empty': w.border,
         'lumen-panel': w.panel,
         'lumen-raised': w.raised,
         'lumen-sunken': w.sunken,
@@ -85,6 +86,7 @@ body .incident.bg-danger { background-color: var(--lumen-down) !important; color
 body .incident.bg-warning { background-color: var(--lumen-pending) !important; color: var(--lumen-on-pending) !important; }
 body .dropdown-menu, body .modal-content { background-color: var(--lumen-raised) !important; color: var(--bs-body-color) !important; border-color: var(--bs-border-color) !important; }
 body .dropdown-item { color: var(--bs-body-color) !important; }
+body .hp-bar-big, body .hp-bar-big .wrap, body .heartbeat-canvas { --beat-empty-color: var(--lumen-beat-empty) !important; }
 body .dropdown-item:hover { background-color: var(--lumen-hover) !important; }
 `.trimStart();
 
