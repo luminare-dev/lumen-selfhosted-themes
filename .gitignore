@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Local build output (dist/ and themes/ hold the committed, generated themes)
+/out/
+/release/
+/screenshots/
+# Local tool installs
+node_modules/
+# Never commit environment files
+.env
+.env.*
