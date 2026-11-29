@@ -3,6 +3,6 @@
     "private": true,
     "description": "CI only: Playwright renders the HTML previews of the themes to PNG (ci/playwright/screenshots.mjs).",
     "dependencies": {
-        "playwright": "1.49.1"
+        "playwright": "1.65.1"
     }
 }
