@@ -55,7 +55,9 @@ async function forge(app, base, root, out) {
     await page.fill('#password', PASS);
     await page.press('#password', 'Enter');
     await page.waitForURL((u) => !u.pathname.startsWith('/user/login'));
-    await page.waitForLoadState('networkidle');
+    // Gitea and Forgejo keep an event stream open for notifications, so the network never goes idle;
+    // 'load' already waits for every stylesheet, which is all the colour check below needs.
+    await page.waitForLoadState('load');
     const sheets = await page.evaluate(() => [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')));
     console.log(`${app}: stylesheets on the page: ${sheets.join(' ')}`);
     for (const preset of PRESETS) {
@@ -66,7 +68,7 @@ async function forge(app, base, root, out) {
             const shots = { repo: `/${USER}/lumen-demo`, code: `/${USER}/lumen-demo/src/branch/main/main.go`, issues: `/${USER}/lumen-demo/issues` };
             for (const [name, path] of Object.entries(shots)) {
                 await page.goto(`${base}${path}`);
-                await page.waitForLoadState('networkidle');
+                await page.waitForLoadState('load');
                 await expectProp(page, 'color-body', prop(css, 'color-body'));
                 await page.screenshot({ path: join(out, `${app}-${theme}-${name}.png`) });
             }
