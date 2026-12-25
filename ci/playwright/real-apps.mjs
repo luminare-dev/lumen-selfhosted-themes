@@ -80,7 +80,7 @@ async function forge(app, base, root, out) {
     for (const mode of MODES) {
         await page.emulateMedia({ colorScheme: mode });
         await page.goto(`${base}/${USER}/lumen-demo`);
-        await page.waitForLoadState('networkidle');
+        await page.waitForLoadState('load'); // includes the @import of the dark or light file
         const css = readFileSync(join(root, 'dist', app, `theme-lumen-luminare-${mode}.css`), 'utf8');
         await expectProp(page, 'color-body', prop(css, 'color-body'));
         console.log(`${app}: lumen-luminare-auto (${mode}) ok`);
